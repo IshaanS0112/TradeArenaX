@@ -20,7 +20,6 @@ from app.services.reporting import (
     build_run_summary,
     greeks_summary,
     microstructure_summary,
-    pnl_conservation_residual,
 )
 from app.services.simulation_engine import (
     SimulationResult,

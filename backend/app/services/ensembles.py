@@ -10,7 +10,7 @@ from typing import Any
 
 import numpy as np
 
-from app.config import Settings, get_settings
+from app.config import Settings
 from app.services.event_engine import EventDrivenEngine
 from app.services.latency import LatencyProfile
 from app.services.microstructure import aggregate, measure_trades
@@ -310,7 +310,3 @@ def path_rows(paths: list[dict[str, Any]], agent_names: dict[str, str]) -> list[
             }
         )
     return rows
-
-
-def default_settings() -> Settings:
-    return get_settings()

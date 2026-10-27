@@ -24,11 +24,6 @@ export function signed(value: number | null | undefined, digits = 2): string {
   return `${value >= 0 ? "+" : ""}${num(value, digits)}`;
 }
 
-export function pct(value: number | null | undefined, digits = 1): string {
-  if (value === null || value === undefined || !Number.isFinite(value)) return DASH;
-  return `${num(value, digits)}%`;
-}
-
 export function ratePct(value: number | null | undefined, digits = 1): string {
   if (value === null || value === undefined || !Number.isFinite(value)) return DASH;
   return `${num(value * 100, digits)}%`;

@@ -10,7 +10,7 @@ from typing import Any
 import numpy as np
 
 from app.config import Settings
-from app.enums import AgentType, OrderType, Side
+from app.enums import AgentType, Side
 from app.services.agents import MarketView, OrderIntent
 from app.services.latency import STEP_DURATION_US, LatencyProfile
 from app.services.order_book import Fill

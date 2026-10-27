@@ -42,16 +42,6 @@ def svi_total_variance(k: float | np.ndarray, params: SVIParams) -> float | np.n
     return float(value) if np.isscalar(k) or value.ndim == 0 else value
 
 
-def implied_vol_from_slice(k: float, params: SVIParams, tau: float) -> float | None:
-    """Convert total variance back to a volatility. None if the slice is negative."""
-    if tau <= 0:
-        return None
-    w = svi_total_variance(k, params)
-    if w <= 0:
-        return None
-    return math.sqrt(w / tau)
-
-
 @dataclass(slots=True)
 class ArbitrageViolation:
     kind: str  # "butterfly" | "calendar"

@@ -30,14 +30,3 @@ export function Panel({
 export function Empty({ children }: { children: ReactNode }) {
   return <p className="py-6 text-center text-sm text-muted">{children}</p>;
 }
-
-export function Notes({ notes }: { notes: string[] }) {
-  if (!notes.length) return null;
-  return (
-    <ul className="mt-3 space-y-1 text-xs text-warn">
-      {notes.map((note) => (
-        <li key={note}>· {note}</li>
-      ))}
-    </ul>
-  );
-}
