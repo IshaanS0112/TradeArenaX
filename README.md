@@ -25,9 +25,17 @@
 
 ---
 
+## Who it's for
+
+| If you are… | What you get from it |
+|---|---|
+| **A data or business analyst** | *Why* each desk made or lost money, not one PnL number. Every panel exports its rows as CSV, shaped for a pivot table. |
+| **An engineer** | A correct price-time-priority order book and an event clock to build against, with 555 tests and an invariant checked on every run. |
+| **A quant or trader** | Latency races, adverse-selection decomposition, and Deflated Sharpe / PBO to tell a real edge from an overfit one. |
+
 ## What it measures
 
-Rows 1–3 come from one command, so you can regenerate them rather than take them on trust:
+Rows 1–3 come from one command, so you can regenerate them rather than take them on trust. The microprice row needs the persisted book, so it comes from the run in the screenshot.
 
 ```bash
 cd backend && python scripts/benchmark.py --markdown
@@ -38,7 +46,7 @@ cd backend && python scripts/benchmark.py --markdown
 | How much of the spread did the maker **keep**? | `17.63 bps` quoted → `27.08 bps` kept, `−9.45 bps` impact | [`test_microstructure.py`](backend/tests/test_microstructure.py) |
 | What did **being slow** cost? | `154` fills where the maker's cancel was still on the wire; worst `1.8 ms` late | [`test_event_engine.py`](backend/tests/test_event_engine.py) |
 | Did any money appear from nowhere? | `Σ PnL + fees = 1.9e-10` across all 5 desks | [`test_simulation_engine.py`](backend/tests/test_simulation_engine.py) |
-| Is the **microprice** a better fair value than the mid? | **No.** RMSE `0.173` for the microprice against `0.163` for the mid, one step ahead | [`test_microprice.py`](backend/tests/test_microprice.py) |
+| Is the **microprice** a better fair value than the mid? | **No.** In the pictured run, RMSE `0.405` for the microprice against `0.400` for the mid, one step ahead | [`test_microprice.py`](backend/tests/test_microprice.py) |
 | Is a good backtest result **real or luck**? | Deflated Sharpe and Probability of Backtest Overfitting over the parameter grid | [`test_statistics.py`](backend/tests/test_statistics.py) |
 | Does adding latency change the physics? | At zero latency the event engine reproduces the step loop **exactly**, shock included | [`test_event_engine.py`](backend/tests/test_event_engine.py) |
 
